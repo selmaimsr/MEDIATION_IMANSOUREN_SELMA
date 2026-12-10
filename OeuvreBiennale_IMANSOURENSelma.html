@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyse d'une oeuvre - Selma IMANSOUREN</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+linen: '#F6F2EC',
+linenCard: '#EDE7DD',
+ink: '#1C1917',
+inkMuted: '#57534E',
+earth: '#5A3A29',
+terracotta: '#C86D56',
+salmon: '#E5A998',
+salmonLight: '#F3D2C8',
+borderWarm: '#DFD7CB'
+},
+fontFamily: {
+serif: ['"Playfair Display"', 'Georgia', 'serif'],
+sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+}
+}
+}
+}
+</script>
+
+<style>
+body {
+background-color: #F6F2EC;
+color: #1C1917;
+overflow-x: hidden;
+}
+
+.linen-grid {
+background-image:
+linear-gradient(to right, rgba(28, 25, 23, 0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(28, 25, 23, 0.03) 1px, transparent 1px);
+background-size: 36px 36px;
+}
+
+/* Étiquettes*/
+.tag-scene {
+perspective: 1100px;
+}
+.tag-inner {
+transform-style: preserve-3d;
+transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tag-scene.is-flipped .tag-inner {
+transform: rotateY(180deg);
+}
+.tag-face {
+backface-visibility: hidden;
+-webkit-backface-visibility: hidden;
+}
+.tag-back {
+transform: rotateY(180deg);
+}
+
+/* Curseurs  */
+input[type="range"].studio-slider {
+-webkit-appearance: none;
+appearance: none;
+background: transparent;
+cursor: pointer;
+}
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+height: 8px;
+border-radius: 999px;
+background: linear-gradient(90deg, #5A3A29 0%, #C86D56 52%, #E5A998 100%);
+}
+input[type="range"].studio-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 22px;
+height: 22px;
+border-radius: 50%;
+background: #F6F2EC;
+border: 3px solid #5A3A29;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+margin-top: -7px;
+transition: transform 0.15s ease;
+}
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+transform: scale(1.15);
+}
+input[type="range"].studio-slider::-moz-range-track {
+height: 8px;
+border-radius: 999px;
+background: linear-gradient(90deg, #5A3A29 0%, #C86D56 52%, #E5A998 100%);
+}
+input[type="range"].studio-slider::-moz-range-thumb {
+width: 22px;
+height: 22px;
+border-radius: 50%;
+background: #F6F2EC;
+border: 3px solid #5A3A29;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Balancement des crochets d'étiquette */
+@keyframes hookSway {
+0%, 100% { transform: rotate(-1.3deg); }
+50% { transform: rotate(1.3deg); }
+}
+.sway-tag {
+transform-origin: top center;
+animation: hookSway 4.8s ease-in-out infinite;
+}
+</style>
+</head>
+<body class="font-sans antialiased linen-grid selection:bg-salmon selection:text-ink">
+
+<!-- =====================================================================
+1. EN-TÊTE
+====================================================================== -->
+<header class="sticky top-0 z-50 bg-linen/95 backdrop-blur-md border-b border-borderWarm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-center">
+<nav class="flex items-center space-x-4 sm:space-x-7 text-xs font-semibold text-inkMuted">
+<a href="#vue360" class="hover:text-earth transition-colors">Vue 360°</a>
+<a href="#anatomie" class="hover:text-earth transition-colors">Anatomie</a>
+<a href="#interpretation" class="hover:text-earth transition-colors">Mon avis</a>
+<a href="#conclusion" class="hover:text-earth transition-colors">Conclusion</a>
+</nav>
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+<!-- =====================================================================
+2. SCÈNE 3D INTERACTIVE À 360°
+====================================================================== -->
+<section id="vue360" class="pt-10 sm:pt-14 pb-16 border-b border-borderWarm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10">
+
+<div class="lg:col-span-7 space-y-4">
+<h1 class="font-serif text-3xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-ink">
+Placing Bets Beyond the Line of Faiths
+</h1>
+
+<p class="text-base sm:text-lg text-inkMuted leading-relaxed">
+J'ai choisi de présenter cette installation monumentale de <strong>Candrani Yulis</strong>, une artiste indonésienne née en 1995. En s'inspirant des boutiques de vêtements en Indonésie, elle a suspendu des centaines de tissus à des cintres en bois sur un grand rail métallique qui traverse tout l'espace des Grandes Locos du sol jusqu'au plafond.
+</p>
+</div>
+
+<!-- Cartel de l'œuvre -->
+<div class="lg:col-span-5 rounded-2xl bg-linenCard border border-borderWarm p-6 space-y-3 text-xs sm:text-sm shadow-sm">
+<div class="text-[11px] font-bold uppercase tracking-widest text-earth border-b border-borderWarm pb-2">
+Carte d'identité de l'œuvre
+</div>
+<div class="grid grid-cols-3 gap-2 py-1 border-b border-borderWarm/70">
+<span class="text-inkMuted font-medium">Artiste</span>
+<span class="col-span-2 font-semibold text-ink">Candrani Yulis (née en 1995, Indonésie)</span>
+</div>
+<div class="grid grid-cols-3 gap-2 py-1 border-b border-borderWarm/70">
+<span class="text-inkMuted font-medium">Titre</span>
+<span class="col-span-2 text-ink italic">Placing Bets Beyond the Line of Faith (2026)</span>
+</div>
+<div class="grid grid-cols-3 gap-2 py-1 border-b border-borderWarm/70">
+<span class="text-inkMuted font-medium">Lieu</span>
+<span class="col-span-2 text-ink">Les Grandes Locos — Biennale de Lyon</span>
+</div>
+<div class="grid grid-cols-3 gap-2 py-1">
+<span class="text-inkMuted font-medium">Matériaux</span>
+<span class="col-span-2 text-ink">Fer, cintres en bois, tissu</span>
+</div>
+</div>
+</div>
+
+<div class="rounded-3xl bg-[#1E1B18] text-linen p-4 sm:p-7 shadow-xl border border-ink/20">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-salmon">01. Exploration spatiale 360°</span>
+<h2 class="font-serif text-2xl sm:text-3xl font-bold text-linen mt-0.5">Visiter l'installation dans la halle</h2>
+</div>
+
+<!-- Boutons de caméras rapides -->
+<div class="flex flex-wrap items-center gap-2">
+<button onclick="setCameraPreset('overview')" id="camBtn-overview" class="cam-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-salmon text-ink transition-all shadow-sm">
+Vue d'ensemble
+</button>
+<button onclick="setCameraPreset('ground')" id="camBtn-ground" class="cam-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-linen hover:bg-white/20 transition-all">
+Au ras du sol
+</button>
+<button onclick="setCameraPreset('spiral')" id="camBtn-spiral" class="cam-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-linen hover:bg-white/20 transition-all">
+Sous la spirale
+</button>
+<button onclick="resetCameraView()" title="Réinitialiser la caméra" class="px-3 py-2 rounded-xl text-xs font-semibold border border-white/20 text-linen/85 hover:text-linen hover:border-salmon transition-all">
+↻ Réinitialiser
+</button>
+</div>
+</div>
+
+<div id="threeViewport" class="relative w-full h-[380px] sm:h-[480px] rounded-2xl overflow-hidden bg-[#262320] border border-white/10 select-none cursor-grab active:cursor-grabbing">
+
+<div class="absolute top-3.5 left-3.5 z-10 px-3 py-1.5 rounded-xl bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-medium text-linen/90 pointer-events-none flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-salmon animate-pulse"></span>
+<span>Cliquer-glisser pour tourner à 360° • Molette ou pincement pour zoomer</span>
+</div>
+
+<div id="webglFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#23201D] text-linen">
+<p class="font-serif text-xl font-bold text-salmon mb-2">Aperçu 3D non disponible hors ligne</p>
+<p class="text-xs text-linen/80 max-w-md mb-4">
+Le moteur 3D nécessite le chargement de Three.js. Voici le schéma de l'élévation de la sculpture du marron au rose saumon :
+</p>
+<svg viewBox="0 0 600 220" class="w-full max-w-lg h-auto">
+<rect x="0" y="185" width="600" height="35" fill="#1D4ED8" fill-opacity="0.3"/>
+<path d="M 50 180 C 180 175, 260 135, 360 75 C 450 25, 430 15, 310 30" fill="none" stroke="#FAF7F2" stroke-width="4"/>
+<circle cx="90" cy="178" r="8" fill="#5A3A29"/>
+<circle cx="240" cy="142" r="8" fill="#C86D56"/>
+<circle cx="380" cy="52" r="8" fill="#E5A998"/>
+</svg>
+</div>
+</div>
+
+<div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+<div class="lg:col-span-7 space-y-2">
+<div class="flex justify-between text-xs font-medium text-linen/85">
+<label for="sculptureDeploySlider">Déployer progressivement la sculpture dans le hall :</label>
+<span id="deployRatioText" class="font-bold text-salmon">100%</span>
+</div>
+<input id="sculptureDeploySlider" type="range" min="10" max="100" value="100" class="studio-slider w-full">
+</div>
+
+<div class="lg:col-span-5 grid grid-cols-3 gap-2.5 text-center">
+<div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+<span class="block text-[10px] uppercase tracking-wider text-linen/65">Rail fer</span>
+<span id="metricRail" class="font-serif text-lg font-bold text-salmonLight">100%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+<span class="block text-[10px] uppercase tracking-wider text-linen/65">Cintres bois</span>
+<span id="metricHangers" class="font-serif text-lg font-bold text-salmonLight">140</span>
+</div>
+<div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+<span class="block text-[10px] uppercase tracking-wider text-linen/65">Pans de tissu</span>
+<span id="metricFabrics" class="font-serif text-lg font-bold text-salmonLight">140</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- =====================================================================
+3. ANATOMIE DE L'ŒUVRE 
+====================================================================== -->
+<section id="anatomie" class="py-16 border-b border-borderWarm">
+<div class="max-w-3xl mb-10">
+<span class="text-xs font-bold uppercase tracking-widest text-earth">02. Décryptage des formes</span>
+<h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1 text-ink">Anatomie de l'œuvre</h2>
+<p class="text-sm sm:text-base text-inkMuted mt-2">
+Cliquez sur chacun des <strong>4 repères numérotés</strong> pour comprendre comment les matériaux et la forme construisent le sens de l'installation.
+</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- Schéma interactif -->
+<div class="lg:col-span-7 rounded-3xl bg-linenCard border border-borderWarm p-6 flex flex-col justify-between">
+<div class="flex justify-between items-center text-xs font-semibold text-inkMuted mb-2">
+<span>REPÈRES VISUELS</span>
+<span>Sélectionne un point [01–04]</span>
+</div>
+
+<svg viewBox="0 0 640 350" class="w-full h-auto my-auto select-none">
+<!-- Sol bleu  -->
+<polygon points="28,302 612,302 632,336 8,336" fill="#1D5B79" fill-opacity="0.18"/>
+<line x1="28" y1="302" x2="612" y2="302" stroke="#1D5B79" stroke-opacity="0.4" stroke-width="1.5"/>
+
+<!-- Rail  -->
+<path d="M 65 288 C 195 285, 290 245, 390 172 C 480 105, 465 38, 315 50 C 225 58, 195 106, 250 132"
+fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="round"/>
+
+<!-- Dégradé -->
+<g opacity="0.92">
+<rect x="85" y="287" width="22" height="28" rx="3" fill="#5A3A29"/>
+<rect x="132" y="284" width="22" height="30" rx="3" fill="#6E4431"/>
+<rect x="180" y="276" width="22" height="32" rx="3" fill="#84503B"/>
+<rect x="235" y="258" width="22" height="35" rx="3" fill="#9E5B45"/>
+<rect x="295" y="226" width="22" height="38" rx="3" fill="#B86650"/>
+<rect x="355" y="182" width="22" height="42" rx="3" fill="#C86D56"/>
+<rect x="415" y="125" width="22" height="45" rx="3" fill="#D6836E"/>
+<rect x="425" y="68" width="22" height="46" rx="3" fill="#E5A998"/>
+<rect x="345" y="49" width="22" height="48" rx="3" fill="#ECB9AA"/>
+<rect x="265" y="60" width="22" height="48" rx="3" fill="#F3D2C8"/>
+</g>
+
+<g class="cursor-pointer" onclick="selectMarker(0)">
+<circle id="mRing0" cx="120" cy="276" r="24" fill="#5A3A29" fill-opacity="0.24"/>
+<circle id="mDot0" cx="120" cy="276" r="14" fill="#5A3A29" stroke="#F6F2EC" stroke-width="2.5"/>
+<text x="120" y="280" text-anchor="middle" fill="#F6F2EC" font-family="sans-serif" font-size="11" font-weight="bold">01</text>
+</g>
+
+<g class="cursor-pointer" onclick="selectMarker(1)">
+<circle id="mRing1" cx="435" cy="110" r="20" fill="#1C1917" fill-opacity="0.1"/>
+<circle id="mDot1" cx="435" cy="110" r="14" fill="#1C1917" stroke="#F6F2EC" stroke-width="2.5"/>
+<text x="435" y="114" text-anchor="middle" fill="#F6F2EC" font-family="sans-serif" font-size="11" font-weight="bold">02</text>
+</g>
+
+<g class="cursor-pointer" onclick="selectMarker(2)">
+<circle id="mRing2" cx="290" cy="225" r="20" fill="#1C1917" fill-opacity="0.1"/>
+<circle id="mDot2" cx="290" cy="225" r="14" fill="#1C1917" stroke="#F6F2EC" stroke-width="2.5"/>
+<text x="290" y="229" text-anchor="middle" fill="#F6F2EC" font-family="sans-serif" font-size="11" font-weight="bold">03</text>
+</g>
+
+<g class="cursor-pointer" onclick="selectMarker(3)">
+<circle id="mRing3" cx="295" cy="50" r="20" fill="#1C1917" fill-opacity="0.1"/>
+<circle id="mDot3" cx="295" cy="50" r="14" fill="#1C1917" stroke="#F6F2EC" stroke-width="2.5"/>
+<text x="295" y="54" text-anchor="middle" fill="#F6F2EC" font-family="sans-serif" font-size="11" font-weight="bold">04</text>
+</g>
+</svg>
+
+<!-- Onglets de sélection  -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+<button onclick="selectMarker(0)" id="mBtn0" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-left bg-earth text-linen transition-all shadow-sm">01. Les cintres</button>
+<button onclick="selectMarker(1)" id="mBtn1" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-left bg-linen text-ink hover:bg-borderWarm/60 transition-all">02. Le serpent</button>
+<button onclick="selectMarker(2)" id="mBtn2" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-left bg-linen text-ink hover:bg-borderWarm/60 transition-all">03. Les vertèbres</button>
+<button onclick="selectMarker(3)" id="mBtn3" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-left bg-linen text-ink hover:bg-borderWarm/60 transition-all">04. L'envolée</button>
+</div>
+</div>
+
+<!-- Panneau d'analyse -->
+<div class="lg:col-span-5 rounded-3xl bg-white border border-borderWarm p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+<div class="space-y-5">
+<div class="flex items-center justify-between">
+<span id="mStep" class="px-3 py-1 rounded-full bg-earth/10 text-earth text-xs font-bold">Repère 01 / 04</span>
+<span id="mTag" class="text-xs font-medium text-inkMuted">Objets du quotidien</span>
+</div>
+
+<h3 id="mTitle" class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+1. Les cintres de boutique
+</h3>
+
+<p id="mText" class="text-sm sm:text-base text-ink/85 leading-relaxed">
+Des objets tout simples du quotidien détournés en éléments de sculpture. En alignant ces cintres en bois sur un rail métallique, Candrani Yulis transforme un accessoire de magasin banal en une installation imposante.
+</p>
+
+<div class="p-4 rounded-2xl bg-linenCard border-l-4 border-earth">
+<span class="block text-[11px] font-bold uppercase tracking-wider text-earth mb-1">Remarque</span>
+<p id="mNote" class="text-xs sm:text-sm text-ink/90">
+La répétition identique du même objet crée un effet de vague très fluide dès qu'on change d'angle de vue.
+</p>
+</div>
+</div>
+
+<div class="pt-6 mt-6 border-t border-borderWarm flex justify-between items-center">
+<button onclick="stepMarker(-1)" class="px-4 py-2 rounded-full border border-borderWarm hover:border-ink text-xs font-semibold transition-colors">← Précédent</button>
+<button onclick="stepMarker(1)" class="px-4 py-2 rounded-full bg-ink text-linen hover:bg-earth text-xs font-semibold transition-colors">Suivant →</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- =====================================================================
+4. MON INTERPRÉTATION PERSONNELLE
+====================================================================== -->
+<section id="interpretation" class="py-16 border-b border-borderWarm">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-earth">03. Mon regard personnel</span>
+<h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1 text-ink">Mon interprétation de l'œuvre</h2>
+<p class="text-sm sm:text-base text-inkMuted mt-2 max-w-2xl">
+Comme l'artiste s'inspire des boutiques de vêtements, j'ai présenté mes 3 idées sous forme d'étiquettes. <strong>Cliquez sur chaque étiquette</strong> pour la retourner.
+</p>
+</div>
+<button onclick="flipAllTags()" class="self-start md:self-auto px-4 py-2.5 rounded-full border border-ink/25 hover:bg-ink hover:text-linen text-xs font-semibold transition-all">
+Retourner les 3 étiquettes ↻
+</button>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- ÉTIQUETTE 1 -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-t-full border-t-4 border-x-4 border-ink/35 -mb-2 z-10 sway-tag"></div>
+<div class="tag-scene w-full h-[370px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+<div class="tag-inner relative w-full h-full">
+<!-- Recto -->
+<div class="tag-face absolute inset-0 rounded-3xl bg-linenCard border-2 border-borderWarm p-6 flex flex-col justify-between shadow-sm hover:border-earth transition-colors">
+<div>
+<div class="flex justify-between items-center mb-5">
+<span class="w-4 h-4 rounded-full bg-linen border-2 border-ink/40"></span>
+<span class="text-xs font-bold text-inkMuted">ÉTIQUETTE 01</span>
+</div>
+<div class="w-full h-24 rounded-2xl bg-earth mb-5 p-4 flex flex-col justify-end text-linen">
+<span class="text-[10px] uppercase tracking-wider opacity-80">Design & Textile</span>
+<span class="font-serif text-xl font-bold">Mode en mouvement</span>
+</div>
+<h3 class="font-serif text-2xl font-bold text-ink leading-snug">Un moteur créatif</h3>
+<p class="text-xs text-inkMuted mt-2">Quand un vêtement du quotidien inspire la mode</p>
+</div>
+<div class="pt-4 border-t border-dashed border-ink/25 flex justify-between items-center">
+<span class="text-xs font-bold text-earth">Cliquer pour retourner ↻</span>
+<span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-earth/10 text-earth">Créativité</span>
+</div>
+</div>
+
+<!-- Verso -->
+<div class="tag-face tag-back absolute inset-0 rounded-3xl bg-earth text-linen p-6 sm:p-7 flex flex-col justify-between shadow-lg">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold">MON INTERPRÉTATION</span>
+<span class="text-xs font-bold text-salmonLight">01 / 03</span>
+</div>
+<h4 class="font-serif text-2xl font-bold text-salmonLight">Un moteur créatif</h4>
+<p class="text-sm text-linen/95 leading-relaxed">
+Je trouve fascinant de voir comment un vêtement du quotidien devient le point de départ d'une industrie de la mode. À travers ces tissus qui changent de teinte, on sent une création textile qui se renouvelle sans cesse.
+</p>
+</div>
+<div class="pt-3 border-t border-white/15 text-xs font-medium text-salmonLight">
+La mode comme espace d'innovation et de style.
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ÉTIQUETTE 2 -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-t-full border-t-4 border-x-4 border-ink/35 -mb-2 z-10 sway-tag" style="animation-delay: 0.7s;"></div>
+<div class="tag-scene w-full h-[370px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+<div class="tag-inner relative w-full h-full">
+<!-- Recto -->
+<div class="tag-face absolute inset-0 rounded-3xl bg-linenCard border-2 border-borderWarm p-6 flex flex-col justify-between shadow-sm hover:border-earth transition-colors">
+<div>
+<div class="flex justify-between items-center mb-5">
+<span class="w-4 h-4 rounded-full bg-linen border-2 border-ink/40"></span>
+<span class="text-xs font-bold text-inkMuted">ÉTIQUETTE 02</span>
+</div>
+<div class="w-full h-24 rounded-2xl bg-terracotta mb-5 p-4 flex flex-col justify-end text-linen">
+<span class="text-[10px] uppercase tracking-wider opacity-80">Espace & Volume</span>
+<span class="font-serif text-xl font-bold">Légèreté monumentale</span>
+</div>
+<h3 class="font-serif text-2xl font-bold text-ink leading-snug">La poésie de l'ordinaire</h3>
+<p class="text-xs text-inkMuted mt-2">Sublimer des cintres et des pans de tissu</p>
+</div>
+<div class="pt-4 border-t border-dashed border-ink/25 flex justify-between items-center">
+<span class="text-xs font-bold text-earth">Cliquer pour retourner ↻</span>
+<span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-terracotta/15 text-earth">Sculpture</span>
+</div>
+</div>
+
+<!-- Verso -->
+<div class="tag-face tag-back absolute inset-0 rounded-3xl bg-terracotta text-linen p-6 sm:p-7 flex flex-col justify-between shadow-lg">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold">MON INTERPRÉTATION</span>
+<span class="text-xs font-bold text-salmonLight">02 / 03</span>
+</div>
+<h4 class="font-serif text-2xl font-bold text-salmonLight">La poésie de l'ordinaire</h4>
+<p class="text-sm text-linen/95 leading-relaxed">
+Ce que j'aime le plus dans cette installation, c'est qu'elle transforme de simples cintres et du tissu en une structure monumentale qui occupe l'espace. Un objet qu'on croise tous les jours sans le regarder devient alors impressionnant.
+</p>
+</div>
+<div class="pt-3 border-t border-white/15 text-xs font-medium text-salmonLight">
+Le changement d'échelle révèle la beauté du quotidien.
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ÉTIQUETTE 3 -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-t-full border-t-4 border-x-4 border-ink/35 -mb-2 z-10 sway-tag" style="animation-delay: 1.4s;"></div>
+<div class="tag-scene w-full h-[370px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+<div class="tag-inner relative w-full h-full">
+<!-- Recto -->
+<div class="tag-face absolute inset-0 rounded-3xl bg-linenCard border-2 border-borderWarm p-6 flex flex-col justify-between shadow-sm hover:border-earth transition-colors">
+<div>
+<div class="flex justify-between items-center mb-5">
+<span class="w-4 h-4 rounded-full bg-linen border-2 border-ink/40"></span>
+<span class="text-xs font-bold text-inkMuted">ÉTIQUETTE 03</span>
+</div>
+<div class="w-full h-24 rounded-2xl bg-salmon mb-5 p-4 flex flex-col justify-end text-ink">
+<span class="text-[10px] uppercase tracking-wider opacity-80">Travail & Foyer</span>
+<span class="font-serif text-xl font-bold">Le pilier familial</span>
+</div>
+<h3 class="font-serif text-2xl font-bold text-ink leading-snug">La colonne vertébrale du foyer</h3>
+<p class="text-xs text-inkMuted mt-2">La valeur économique derrière le vêtement</p>
+</div>
+<div class="pt-4 border-t border-dashed border-ink/25 flex justify-between items-center">
+<span class="text-xs font-bold text-earth">Cliquer pour retourner ↻</span>
+<span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-salmon/30 text-earth">Économie</span>
+</div>
+</div>
+
+<!-- Verso -->
+<div class="tag-face tag-back absolute inset-0 rounded-3xl bg-ink text-linen p-6 sm:p-7 flex flex-col justify-between shadow-lg">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="px-2.5 py-0.5 rounded-full bg-terracotta/25 text-salmon text-[11px] font-semibold">MON INTERPRÉTATION</span>
+<span class="text-xs font-bold text-salmon">03 / 03</span>
+</div>
+<h4 class="font-serif text-2xl font-bold text-salmonLight">La colonne vertébrale du foyer</h4>
+<p class="text-sm text-linen/95 leading-relaxed">
+J'en retiens une lecture positive qui met en valeur le travail et le rôle économique essentiel des personnes qui font vivre leur famille. Comme une colonne vertébrale qui soutient le corps, cette activité textile permet de soutenir tout le foyer au quotidien.
+</p>
+</div>
+<div class="pt-3 border-t border-white/15 text-xs font-medium text-salmon">
+Derrière chaque tissu il y a un savoir-faire qui fait vivre une famille.
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- =====================================================================
+5. CONCLUSION 
+====================================================================== -->
+<section id="conclusion" class="pt-16">
+<div class="rounded-3xl bg-white border border-borderWarm p-7 sm:p-10 shadow-sm">
+<span class="text-xs font-bold uppercase tracking-widest text-earth">04. Conclusion</span>
+<h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink mt-1 mb-4">Ce que je retiens de cette installation</h2>
+<p class="text-base sm:text-lg text-ink/90 leading-relaxed max-w-4xl">
+En résumé, <em>Placing Bets Beyond the Line of Faith</em> m'a marquée par sa capacité à transformer des objets tout simples comme des cintres et des bouts de tissu en une sculpture spectaculaire qui se fond parfaitement avec toute l'architecture des Grandes Locos. Candrani Yulis montre avec beaucoup de poésie que la mode est à la fois un domaine créatif en évolution continue et un pilier économique qui fait vivre des familles entières.
+</p>
+</div>
+</section>
+
+</main>
+
+<!-- =========================================================================
+JAVASCRIPT : SCÈNE 3D THREE.JS
+========================================================================== -->
+<script>
+// ---------------------------------------------------------------------
+// ANATOMIE DE L'ŒUVRE 
+// ---------------------------------------------------------------------
+const markersData = [
+{
+step: "Repère 01 / 04",
+tag: "Objets du quotidien",
+title: "01. Les cintres de boutique",
+text: "Des objets tout simples du quotidien détournés en éléments de sculpture. En alignant ces cintres en bois sur un rail métallique, Candrani Yulis transforme un accessoire de magasin ordinaire en un module architectural qui rythme toute la pièce.",
+note: "La répétition identique du même objet crée un effet de vague dès qu'on change d'angle de vue."
+},
+{
+step: "Repère 02 / 04",
+tag: "Renouvellement textile",
+title: "02. Le serpent qui mue",
+text: "Le dégradé progressif des tissus qui passe du marron terre foncé au rose poudré symbolise cette transformation continue des matières et des tendances.",
+note: "Le mouvement  du rail donne l'impression que la sculpture est vivante et se déploie dans le hall."
+},
+{
+step: "Repère 03 / 04",
+tag: "Culture & Économie",
+title: "03. La colonne vertébrale",
+text: "En Indonésie, l'expression « colonne vertébrale » désigne la personne qui fait vivre financièrement sa famille. Visuellement cela est représenté par les cintres en fer qui forment des vertèbres qui soutiennent toute la sculpture.",
+note: "L'œuvre relie directement le design textile au travail quotidien qui soutient le foyer."
+},
+{
+step: "Repère 04 / 04",
+tag: "Architecture & Espace",
+title: "04. L'envolée dans le hall",
+text: "Le contraste entre les tissus colorés et l'architecture des Grandes Locos donne toute sa force à l'installation car en s'élevant du sol bleu jusqu'à la verrière métallique, l'oeuvre invite le visiteur à lever les yeux et à tourner autour.",
+note: "Le rose saumon adoucit le béton et l'acier de la halle industrielle."
+}
+];
+
+let activeMarkerIdx = 0;
+
+function selectMarker(idx) {
+activeMarkerIdx = idx;
+const item = markersData[idx];
+
+document.getElementById('mStep').textContent = item.step;
+document.getElementById('mTag').textContent = item.tag;
+document.getElementById('mTitle').textContent = item.title;
+document.getElementById('mText').textContent = item.text;
+document.getElementById('mNote').textContent = item.note;
+
+for (let i = 0; i < 4; i++) {
+const dot = document.getElementById(`mDot${i}`);
+const ring = document.getElementById(`mRing${i}`);
+const btn = document.getElementById(`mBtn${i}`);
+
+if (i === idx) {
+dot.setAttribute('fill', '#5A3A29');
+ring.setAttribute('fill', '#5A3A29');
+ring.setAttribute('fill-opacity', '0.25');
+ring.setAttribute('r', '25');
+btn.className = "px-3 py-2.5 rounded-xl text-xs font-semibold text-left bg-earth text-linen transition-all shadow-sm";
+} else {
+dot.setAttribute('fill', '#1C1917');
+ring.setAttribute('fill', '#1C1917');
+ring.setAttribute('fill-opacity', '0.1');
+ring.setAttribute('r', '20');
+btn.className = "px-3 py-2.5 rounded-xl text-xs font-semibold text-left bg-linen text-ink hover:bg-borderWarm/60 transition-all";
+}
+}
+}
+
+function stepMarker(delta) {
+selectMarker((activeMarkerIdx + delta + 4) % 4);
+}
+
+// ---------------------------------------------------------------------
+// ÉTIQUETTES RETOURNABLES EN 3D
+// ---------------------------------------------------------------------
+function flipAllTags() {
+const tags = document.querySelectorAll('#interpretation .tag-scene');
+const hasUnflipped = Array.from(tags).some(t => !t.classList.contains('is-flipped'));
+tags.forEach(t => {
+if (hasUnflipped) t.classList.add('is-flipped');
+else t.classList.remove('is-flipped');
+});
+}
+
+// ---------------------------------------------------------------------
+// SCÈNE 3D INTERACTIVE À 360° (THREE.JS + ORBITCONTROLS)
+// ---------------------------------------------------------------------
+let scene, camera, renderer, controls;
+let sculptureUnits = [];
+let railMesh;
+let currentVisibleCount = 140;
+const TOTAL_UNITS = 140;
+let clock3D = null;
+
+// Préréglages de pdv caméra
+const cameraPresets = {
+overview: { pos: { x: 11.5, y: 5.8, z: 14.5 }, target: { x: 0.5, y: 4.5, z: -1.0 } },
+ground: { pos: { x: -5.2, y: 1.5, z: 11.8 }, target: { x: -1.5, y: 1.4, z: 3.5 } },
+spiral: { pos: { x: 2.2, y: 4.2, z: -2.8 }, target: { x: 2.8, y: 8.6, z: -5.5 } }
+};
+
+let targetCamPos = null;
+let targetLookAt = null;
+
+function setCameraPreset(presetName) {
+const preset = cameraPresets[presetName];
+if (!preset || !camera || !controls) return;
+
+targetCamPos = new THREE.Vector3(preset.pos.x, preset.pos.y, preset.pos.z);
+targetLookAt = new THREE.Vector3(preset.target.x, preset.target.y, preset.target.z);
+
+document.querySelectorAll('.cam-preset-btn').forEach(btn => {
+btn.className = "cam-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-linen hover:bg-white/20 transition-all";
+});
+const activeBtn = document.getElementById(`camBtn-${presetName}`);
+if (activeBtn) {
+activeBtn.className = "cam-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-salmon text-ink transition-all shadow-sm";
+}
+}
+
+function resetCameraView() {
+setCameraPreset('overview');
+}
+
+function initThreeScene() {
+const container = document.getElementById('threeViewport');
+const fallback = document.getElementById('webglFallback');
+
+if (typeof THREE === 'undefined' || !container) {
+if (fallback) fallback.classList.remove('hidden');
+return;
+}
+
+try {
+clock3D = new THREE.Clock();
+
+scene = new THREE.Scene();
+scene.background = new THREE.Color(0x23201e);
+scene.fog = new THREE.FogExp2(0x23201e, 0.015);
+
+const width = container.clientWidth;
+const height = container.clientHeight;
+camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 120);
+camera.position.set(11.5, 5.8, 14.5);
+
+renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+container.appendChild(renderer.domElement);
+
+if (typeof THREE.OrbitControls !== 'undefined') {
+controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 2.5;
+controls.maxDistance = 28;
+controls.maxPolarAngle = Math.PI * 0.495; 
+controls.target.set(0.5, 4.5, -1.0);
+controls.update();
+
+controls.addEventListener('start', () => {
+targetCamPos = null;
+targetLookAt = null;
+});
+}
+
+const hemiLight = new THREE.HemisphereLight(0xfff6eb, 0x1d4e6b, 0.95);
+hemiLight.position.set(0, 18, 0);
+scene.add(hemiLight);
+
+const skylight = new THREE.DirectionalLight(0xfff4e4, 1.25);
+skylight.position.set(6, 19, 8);
+skylight.castShadow = true;
+skylight.shadow.mapSize.width = 1024;
+skylight.shadow.mapSize.height = 1024;
+skylight.shadow.camera.near = 1;
+skylight.shadow.camera.far = 45;
+const d = 16;
+skylight.shadow.camera.left = -d;
+skylight.shadow.camera.right = d;
+skylight.shadow.camera.top = d;
+skylight.shadow.camera.bottom = -d;
+scene.add(skylight);
+
+const warmSpot = new THREE.PointLight(0xf3d2c8, 0.85, 30);
+warmSpot.position.set(2.5, 9.5, -4.5);
+scene.add(warmSpot);
+
+buildGrandesLocosHall();
+
+buildCandraniSculpture();
+
+animateThree();
+
+} catch (err) {
+console.warn("Fallback 3D activé :", err);
+if (fallback) fallback.classList.remove('hidden');
+}
+}
+
+function buildGrandesLocosHall() {
+const floorGeo = new THREE.PlaneGeometry(46, 56);
+const floorMat = new THREE.MeshStandardMaterial({
+color: 0x1c5d82,
+roughness: 0.42,
+metalness: 0.12
+});
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const gridHelper = new THREE.GridHelper(44, 22, 0x2b769e, 0x174b69);
+gridHelper.position.y = 0.01;
+scene.add(gridHelper);
+
+const concreteMat = new THREE.MeshStandardMaterial({
+color: 0x5c5852,
+roughness: 0.88,
+metalness: 0.05,
+side: THREE.DoubleSide
+});
+
+const backWall = new THREE.Mesh(new THREE.PlaneGeometry(46, 18), concreteMat);
+backWall.position.set(0, 9, -24);
+scene.add(backWall);
+
+const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(56, 18), concreteMat);
+leftWall.rotation.y = Math.PI / 2;
+leftWall.position.set(-18, 9, 0);
+scene.add(leftWall);
+
+const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(56, 18), concreteMat);
+rightWall.rotation.y = -Math.PI / 2;
+rightWall.position.set(18, 9, 0);
+scene.add(rightWall);
+
+const steelMat = new THREE.MeshStandardMaterial({
+color: 0x2e2c2a,
+roughness: 0.5,
+metalness: 0.7
+});
+
+const glassSkylightMat = new THREE.MeshBasicMaterial({
+color: 0xf7f1e6,
+transparent: true,
+opacity: 0.28,
+side: THREE.DoubleSide
+});
+
+for (let z = -18; z <= 18; z += 6) {
+const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.45, 13, 0.45), steelMat);
+pillarL.position.set(-16.5, 6.5, z);
+scene.add(pillarL);
+
+const pillarR = new THREE.Mesh(new THREE.BoxGeometry(0.45, 13, 0.45), steelMat);
+pillarR.position.set(16.5, 6.5, z);
+scene.add(pillarR);
+
+const archCurve = new THREE.CatmullRomCurve3([
+new THREE.Vector3(-16.5, 12.8, z),
+new THREE.Vector3(-8.5, 15.6, z),
+new THREE.Vector3(0, 16.6, z),
+new THREE.Vector3(8.5, 15.6, z),
+new THREE.Vector3(16.5, 12.8, z)
+]);
+const archGeo = new THREE.TubeGeometry(archCurve, 24, 0.16, 8, false);
+const archMesh = new THREE.Mesh(archGeo, steelMat);
+scene.add(archMesh);
+}
+
+const skylightPanel = new THREE.Mesh(new THREE.PlaneGeometry(16, 44), glassSkylightMat);
+skylightPanel.rotation.x = Math.PI / 2;
+skylightPanel.position.set(0, 16.3, 0);
+scene.add(skylightPanel);
+}
+
+function buildCandraniSculpture() {
+const controlPoints = [
+new THREE.Vector3(-7.5, 0.95, 9.5),
+new THREE.Vector3(-4.2, 1.05, 6.8),
+new THREE.Vector3(-1.2, 1.35, 4.2),
+new THREE.Vector3(1.8, 2.25, 1.8),
+new THREE.Vector3(4.5, 3.85, -0.5),
+new THREE.Vector3(6.2, 6.10, -3.2),
+new THREE.Vector3(5.2, 8.20, -6.5),
+new THREE.Vector3(2.2, 9.35, -8.2),
+new THREE.Vector3(-1.2, 9.10, -6.8),
+new THREE.Vector3(-2.4, 8.15, -4.0),
+new THREE.Vector3(-0.4, 7.65, -2.2)
+];
+
+const curve = new THREE.CatmullRomCurve3(controlPoints);
+
+const railGeo = new THREE.TubeGeometry(curve, 220, 0.045, 8, false);
+const railMat = new THREE.MeshStandardMaterial({
+color: 0x151413,
+roughness: 0.35,
+metalness: 0.85
+});
+railMesh = new THREE.Mesh(railGeo, railMat);
+railMesh.castShadow = true;
+scene.add(railMesh);
+
+const wireMat = new THREE.LineBasicMaterial({ color: 0x9ca3af, transparent: true, opacity: 0.35 });
+[0.55, 0.72, 0.88, 0.98].forEach(t => {
+const pt = curve.getPointAt(t);
+const wireGeo = new THREE.BufferGeometry().setFromPoints([
+pt,
+new THREE.Vector3(pt.x, 16.2, pt.z)
+]);
+scene.add(new THREE.Line(wireGeo, wireMat));
+});
+
+const woodMat = new THREE.MeshStandardMaterial({
+color: 0xd9b98e,
+roughness: 0.62,
+metalness: 0.05
+});
+const hookMat = new THREE.MeshStandardMaterial({
+color: 0xa8a29e,
+roughness: 0.25,
+metalness: 0.9
+});
+
+const colorEarth = new THREE.Color(0x5A3A29); // Marron terre foncé au sol
+const colorTerra = new THREE.Color(0xC86D56); // Terracotta 
+const colorSalmon = new THREE.Color(0xF0B8A8); // Rose poudré en haut
+
+sculptureUnits = [];
+
+for (let i = 0; i < TOTAL_UNITS; i++) {
+const t = i / (TOTAL_UNITS - 1);
+const pos = curve.getPointAt(t);
+const tangent = curve.getTangentAt(t).normalize();
+
+const unitGroup = new THREE.Group();
+unitGroup.position.copy(pos);
+
+const angleY = Math.atan2(tangent.x, tangent.z);
+unitGroup.rotation.y = angleY + Math.PI / 2;
+
+const hook = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.01, 6, 12, Math.PI * 1.4), hookMat);
+hook.position.set(0, 0.09, 0);
+unitGroup.add(hook);
+
+const shoulderLeft = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.028, 0.018), woodMat);
+shoulderLeft.position.set(-0.13, 0.01, 0);
+shoulderLeft.rotation.z = 0.26;
+shoulderLeft.castShadow = true;
+unitGroup.add(shoulderLeft);
+
+const shoulderRight = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.028, 0.018), woodMat);
+shoulderRight.position.set(0.13, 0.01, 0);
+shoulderRight.rotation.z = -0.26;
+shoulderRight.castShadow = true;
+unitGroup.add(shoulderRight);
+
+const bottomBar = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.48, 8), woodMat);
+bottomBar.rotation.z = Math.PI / 2;
+bottomBar.position.set(0, -0.045, 0);
+unitGroup.add(bottomBar);
+
+const fabricColor = new THREE.Color();
+if (t < 0.5) {
+fabricColor.lerpColors(colorEarth, colorTerra, t * 2);
+} else {
+fabricColor.lerpColors(colorTerra, colorSalmon, (t - 0.5) * 2);
+}
+
+const maxDrop = Math.min(1.18, pos.y - 0.08);
+const fabricHeight = Math.max(0.75, maxDrop);
+const fabricWidth = 0.44;
+
+const fabricGeo = new THREE.PlaneGeometry(fabricWidth, fabricHeight, 4, 8);
+fabricGeo.translate(0, -fabricHeight / 2, 0);
+
+const posAttr = fabricGeo.attributes.position;
+for (let v = 0; v < posAttr.count; v++) {
+const vx = posAttr.getX(v);
+const vy = posAttr.getY(v);
+const drapeZ = Math.sin((vx / fabricWidth) * Math.PI * 2) * 0.022 * Math.abs(vy / fabricHeight);
+posAttr.setZ(v, drapeZ);
+}
+fabricGeo.computeVertexNormals();
+
+const fabricMat = new THREE.MeshStandardMaterial({
+color: fabricColor,
+roughness: 0.78,
+metalness: 0.02,
+side: THREE.DoubleSide
+});
+
+const fabricMesh = new THREE.Mesh(fabricGeo, fabricMat);
+fabricMesh.position.set(0, -0.045, 0);
+fabricMesh.castShadow = true;
+fabricMesh.receiveShadow = true;
+unitGroup.add(fabricMesh);
+
+scene.add(unitGroup);
+
+sculptureUnits.push({
+group: unitGroup,
+fabric: fabricMesh,
+phase: i * 0.22,
+elevationT: t
+});
+}
+}
+
+function animateThree() {
+requestAnimationFrame(animateThree);
+if (!renderer || !scene || !camera) return;
+
+const elapsed = clock3D ? clock3D.getElapsedTime() : 0;
+
+if (targetCamPos && targetLookAt && controls) {
+camera.position.lerp(targetCamPos, 0.065);
+controls.target.lerp(targetLookAt, 0.065);
+if (camera.position.distanceTo(targetCamPos) < 0.05) {
+targetCamPos = null;
+targetLookAt = null;
+}
+}
+
+if (controls) controls.update();
+
+for (let i = 0; i < currentVisibleCount; i++) {
+const unit = sculptureUnits[i];
+if (unit && unit.group.visible) {
+const breeze = Math.sin(elapsed * 1.45 + unit.phase) * (0.035 + unit.elevationT * 0.045);
+unit.fabric.rotation.x = breeze;
+unit.fabric.rotation.z = Math.cos(elapsed * 1.1 + unit.phase) * 0.015;
+}
+}
+
+renderer.render(scene, camera);
+}
+
+const deploySlider = document.getElementById('sculptureDeploySlider');
+const deployRatioText = document.getElementById('deployRatioText');
+const metricRail = document.getElementById('metricRail');
+const metricHangers = document.getElementById('metricHangers');
+const metricFabrics = document.getElementById('metricFabrics');
+
+if (deploySlider) {
+deploySlider.addEventListener('input', (e) => {
+const pct = parseInt(e.target.value, 10);
+currentVisibleCount = Math.max(14, Math.round((pct / 100) * TOTAL_UNITS));
+
+deployRatioText.textContent = `${pct}%`;
+metricRail.textContent = `${pct}%`;
+metricHangers.textContent = `${currentVisibleCount}`;
+metricFabrics.textContent = `${currentVisibleCount}`;
+
+for (let i = 0; i < TOTAL_UNITS; i++) {
+if (sculptureUnits[i]) {
+sculptureUnits[i].group.visible = i < currentVisibleCount;
+}
+}
+});
+}
+
+window.addEventListener('resize', () => {
+const container = document.getElementById('threeViewport');
+if (!container || !renderer || !camera) return;
+const w = container.clientWidth;
+const h = container.clientHeight;
+camera.aspect = w / h;
+camera.updateProjectionMatrix();
+renderer.setSize(w, h);
+});
+
+window.onload = function () {
+initThreeScene();
+};
+</script>
+</body>
+</html>
